@@ -1,8 +1,9 @@
 <?php
-  
+
+// absolutely PROFESSIONAL xX_27YetAnotherFRAme27_Xx photoframe
 // gen by gemini by the way
   
-// 1. Получаем список всех изображений из папки 'i'
+// 1. getting all pics from "i" folder
 $dir = 'i/';
 $allowedExtensions = array('jpg', 'jpeg', 'png', 'gif', 'webp');
 $images = array();
@@ -21,7 +22,7 @@ if (is_dir($dir)) {
     }
 }
 
-// Преобразуем массив PHP в JSON для JavaScript
+// trans mass php to js
 $imagesJson = json_encode($images);
 ?>
 <!DOCTYPE html>
@@ -29,9 +30,9 @@ $imagesJson = json_encode($images);
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Photo Frame</title>
+    <title>xX_27YetAnotherFRAme27_Xx</title>
     <style>
-        /* Базовые сбросы и стили для старых браузеров */
+        /* html ig */
         html, body {
             width: 100%;
             height: 100%;
@@ -44,7 +45,7 @@ $imagesJson = json_encode($images);
             position: relative;
         }
 
-        /* Контейнеры фоторамки */
+        /* photoframe container */
         #photo-container {
             position: absolute;
             top: 0;
@@ -62,9 +63,9 @@ $imagesJson = json_encode($images);
             height: 100%;
             background-position: center center;
             background-repeat: no-repeat;
-            background-size: cover; /* Заполняет весь экран без черных полос */
+            background-size: cover; /* no more l3tt3rb0x1ng */
             opacity: 0;
-            filter: alpha(opacity=0); /* Совместимость с IE8-10 */
+            filter: alpha(opacity=0); /* compatbility with ie8 2 ie10 */
             -webkit-transition: opacity 1.5s ease-in-out;
             -moz-transition: opacity 1.5s ease-in-out;
             -o-transition: opacity 1.5s ease-in-out;
@@ -76,7 +77,7 @@ $imagesJson = json_encode($images);
             filter: alpha(opacity=100);
         }
 
-        /* Затемнение снизу для лучшей читаемости текста */
+        /* darkener */
         .overlay-gradient {
             position: absolute;
             bottom: 0;
@@ -84,14 +85,14 @@ $imagesJson = json_encode($images);
             width: 100%;
             height: 180px;
             z-index: 2;
-            /* Фолбэк для IE10/старых браузеров */
+            /* fallback for old ies */
             background: -webkit-linear-gradient(bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
             background: -moz-linear-gradient(bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
             background: -o-linear-gradient(bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
             background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
         }
 
-        /* Элементы интерфейса */
+        /* interface elements */
         .widget {
             position: absolute;
             bottom: 25px;
@@ -100,7 +101,7 @@ $imagesJson = json_encode($images);
             text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
         }
 
-        /* Часы (левый нижний угол) */
+        /* obv not cl0ck */
         #clock-widget {
             left: 35px;
         }
@@ -118,7 +119,7 @@ $imagesJson = json_encode($images);
             color: #dddddd;
         }
 
-        /* Погода (правый нижний угол) */
+        /* weather ig */
         #weather-widget {
             right: 35px;
             text-align: right;
@@ -172,19 +173,19 @@ $imagesJson = json_encode($images);
     </div>
 
     <script type="text/javascript">
-        // Данные изображений из PHP
+        // var imgs from php
         var images = <?php echo $imagesJson; ?>;
         
-        // Настройки погоды (Open-Meteo: бесплатный Open Source API без ключей)
-        var LAT = 55.7558; // Широта (по умолчанию Москва)
-        var LON = 37.6173; // Долгота
+        // openmeteo weather location settings
+        var LAT = 55.7558; // lat (moscow)
+        var LON = 37.6173; // lon (moscow)
         
-        // Интервалы обновления (в мс)
-        var SLIDESHOW_INTERVAL = 10000; // 10 секунд на фото
-        var WEATHER_INTERVAL = 1800000; // Погода обновляется раз в 30 минут
+        // update interval ig
+        var SLIDESHOW_INTERVAL = 10000; // 10 secs
+        var WEATHER_INTERVAL = 1800000; // 30 mins
 
         // ----------------------------------------------------
-        // 1. Слайдшоу
+        // 1. slidesh0w
         // ----------------------------------------------------
         var currentIndex = 0;
         var activeLayer = 'a';
@@ -207,7 +208,7 @@ $imagesJson = json_encode($images);
             var nextLayer = (activeLayer === 'a') ? 'b' : 'a';
             var nextLayerEl = document.getElementById('photo-' + nextLayer);
 
-            // Предзагрузка фонового изображения
+            // back img preload
             var img = new Image();
             img.onload = function() {
                 nextLayerEl.style.backgroundImage = 'url("' + imgPath + '")';
@@ -221,7 +222,7 @@ $imagesJson = json_encode($images);
         }
 
         // ----------------------------------------------------
-        // 2. Часы и Дата
+        // 2. date and time
         // ----------------------------------------------------
         function updateClock() {
             var now = new Date();
@@ -245,9 +246,9 @@ $imagesJson = json_encode($images);
         }
 
         // ----------------------------------------------------
-        // 3. Погода через Open-Meteo (Open Source API)
+        // 3. weather through openmeteo
         // ----------------------------------------------------
-        // Перевод кодов WMO погоды
+        // rus wmo weather codes transl
         function getWeatherDescription(code) {
             var weatherCodes = {
                 0: 'Ясно',
@@ -265,7 +266,7 @@ $imagesJson = json_encode($images);
         }
 
         function updateWeather() {
-            // Использование XMLHttpRequest (XHR) для гарантированной работы в IE10
+            // 4 ie10
             var xhr = new XMLHttpRequest();
             var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON + '&current_weather=true';
 
@@ -294,7 +295,7 @@ $imagesJson = json_encode($images);
         }
 
         // ----------------------------------------------------
-        // Инициализация
+        // init
         // ----------------------------------------------------
         window.onload = function() {
             initSlideshow();
@@ -305,6 +306,10 @@ $imagesJson = json_encode($images);
             updateWeather();
             setInterval(updateWeather, WEATHER_INTERVAL);
         };
+
+        // ----------------------------------------------------
+        // made 4 surfuck rt without l0v3
+        // ----------------------------------------------------
     </script>
 </body>
 </html>

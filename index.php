@@ -40,7 +40,7 @@ $imagesJson = json_encode($images);
             padding: 0;
             background-color: #000000;
             color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: system-ui, Arial, Helvetica, sans-serif;
             overflow: hidden;
             position: relative;
         }
@@ -108,7 +108,7 @@ $imagesJson = json_encode($images);
 
         #clock {
             font-size: 80px;
-            font-weight: bold;
+            font-weight: regular;
             line-height: 1;
             letter-spacing: -1px;
         }
@@ -127,7 +127,7 @@ $imagesJson = json_encode($images);
 
         #weather-temp {
             font-size: 70px;
-            font-weight: bold;
+            font-weight: regular;
             line-height: 1;
         }
 
